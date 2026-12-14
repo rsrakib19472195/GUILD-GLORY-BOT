@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-DEV RS RAKIB GLORY — Fast & Stable Guest Account Generator, Bio Updater & Clan Join Helper
+DEV ABIR GLORY — Fast & Stable Guest Account Generator, Bio Updater & Clan Join Helper
 - Direct-IP Smart Sequential Pacing & Debounced 429 Circuit Breaker
 - Rotating HTTP/HTTPS Proxy Support + Auto Dead-Proxy Cooldown
 - Legacy + v2 Token Grant Fallback, Reliable GetLoginData & Clan Join Retries
@@ -49,7 +49,7 @@ except Exception:
 # ==================== CONFIG ====================
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.abspath(
-    os.environ.get("RS RAKIB_DATA_DIR")
+    os.environ.get("ABIR_DATA_DIR")
     or os.environ.get("DATA_DIR")
     or os.path.join(CURRENT_DIR, "data")
 )
@@ -108,9 +108,9 @@ class Config:
         "SAC": "es", "LK": "en", "VN": "vi", "BR": "pt", "NA": "en"
     }
 
-    BRAND = "Developer RS"
-    PASSWORD_PREFIX = "RS RAKIB"
-    NICK_PREFIX = "ᴀᴜʀᴀ"
+    BRAND = "Developer Abir"
+    PASSWORD_PREFIX = "ABIR"
+    NICK_PREFIX = "ᴀʙɪʀ"
 
 
 REGIONAL_IPS = {
@@ -567,16 +567,16 @@ SUPERSCRIPT_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
 
 def normalize_name_prefix(prefix: Optional[str]) -> str:
     cleaned = str(prefix or "").replace(" ", "").strip()[:6]
-    return cleaned if cleaned else "ᴀᴜʀᴀ"
+    return cleaned if cleaned else "ᴀʙɪʀ"
 
 
-def generate_random_name(prefix: str = "ᴀᴜʀᴀ") -> str:
+def generate_random_name(prefix: str = "ᴀʙɪʀ") -> str:
     base = normalize_name_prefix(prefix)
     suffix = "".join(random.choices(SUPERSCRIPT_DIGITS, k=5))
     return f"{base}{suffix}"
 
 
-PASSWORD_BASE = "RS RAKIB_OFFICIAL_"
+PASSWORD_BASE = "ABIR_OFFICIAL_"
 
 
 def generate_password() -> str:
@@ -1317,7 +1317,7 @@ class AccountGenerator:
     def create_one(
         cls,
         region: str = "BD",
-        prefix: str = "ᴀᴜʀᴀ",
+        prefix: str = "ᴀʙɪʀ",
         session: Optional[requests.Session] = None,
         custom_password: Optional[str] = None,
         output_filename: Optional[str] = None,
@@ -1351,7 +1351,7 @@ class AccountGenerator:
             release_v, game_version, login_url, gop_url, app_version = fetch_version_config(reg_upper, api.session)
             lang = Config.REGION_LANG.get(reg_upper, "en")
             clean_prefix = normalize_name_prefix(prefix)
-            clean_bio = str(bio or "").strip()[:60] or "MADE BY RS RAKIB"
+            clean_bio = str(bio or "").strip()[:60] or None
 
             for _attempt in range(2):
                 try:
@@ -1645,7 +1645,7 @@ class AccountGenerator:
         cls,
         count: int = 4,
         region: str = "BD",
-        prefix: str = "ᴀᴜʀᴀ",
+        prefix: str = "ᴀʙɪʀ",
         active_mode: bool = True,
         callback=None,
         bio: Optional[str] = None,
@@ -1802,5 +1802,5 @@ class AccountGenerator:
         if not results and errs:
             cls.last_error = errs[-1]
             _emit(f"[DIAG] Upstream reason: {errs[-1]}")
-        _emit(f"Generated {len(results)}/{target_count} Developer RS accounts successfully.")
+        _emit(f"Generated {len(results)}/{target_count} Developer Abir accounts successfully.")
         return results
