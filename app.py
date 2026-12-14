@@ -631,8 +631,8 @@ def load_coupons() -> dict:
     with _DATA_LOCK:
         if not os.path.exists(COUPONS_FILE):
             default_coupons = {
-                "ABIR-PRO-GLORY": {"credits": 500, "created": time.time(), "used_by": None},
-                "ABIR-WELCOME": {"credits": 50, "created": time.time(), "used_by": None},
+                "ABIR-PRO-GLORY": {"credits": 5000, "created": time.time(), "used_by": None},
+                "ABIR-WELCOME": {"credits": 5000, "created": time.time(), "used_by": None},
             }
             save_coupons(default_coupons)
             return default_coupons
